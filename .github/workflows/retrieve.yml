@@ -208,6 +208,14 @@ jobs:
           max_attempts: 3
           command: npm run retrieve -- wix.com
 
+      - name: line-up.tickets
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 20
+          retry_wait_seconds: 120
+          max_attempts: 3
+          command: npm run retrieve -- line-up.tickets
+
       - name: eventive.org
         uses: nick-fields/retry@v4
         with:
