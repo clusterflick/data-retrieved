@@ -323,6 +323,14 @@ jobs:
           max_attempts: 3
           command: npm run retrieve -- rebelreelcineclub.com
 
+      - name: line-up.tickets
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 20
+          retry_wait_seconds: 120
+          max_attempts: 3
+          command: npm run retrieve -- line-up.tickets
+
       - name: Upload Artifacts
         uses: ./.github/actions/upload-retrieved-data
         with:
@@ -1037,6 +1045,9 @@ jobs:
 
       - name: drakeandmorgan.co.uk-the-moniker
         run: npm run retrieve -- drakeandmorgan.co.uk-the-moniker
+
+      - name: drakeandmorgan.co.uk-the-refinery-new-street-square
+        run: npm run retrieve -- drakeandmorgan.co.uk-the-refinery-new-street-square
 
       - name: parlourkensal.com
         run: npm run retrieve -- parlourkensal.com
