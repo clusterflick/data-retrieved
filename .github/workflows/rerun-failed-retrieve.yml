@@ -19,6 +19,9 @@ name: Re-run Failed Retrieve
 # - A failed Create Release isn't retried here. Its own step already retries
 #   the upload once, and re-running it would cut a new timestamped release
 #   beside the draft the failure left behind, which needs looking at first.
+# - Nor is a failed Confirm Transform Started. The release is out; it's
+#   Transform that didn't start, and checking again wouldn't start it. Start
+#   Transform by hand.
 # - One automatic re-run (attempt 2). Each failing step has already made its
 #   own attempts by then, so a venue still failing on a second runner is more
 #   likely down or blocking us than unlucky, and going again would only repeat
@@ -62,6 +65,10 @@ jobs:
 
           if jq -e 'index("Create Release") != null' <<< "$failed" > /dev/null; then
             echo "::warning::Create Release failed - not re-running; check for a draft release left behind."
+            exit 0
+          fi
+          if jq -e 'index("Confirm Transform Started") != null' <<< "$failed" > /dev/null; then
+            echo "::warning::Transform didn't start after the release - not re-running; start Transform Data by hand."
             exit 0
           fi
 

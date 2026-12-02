@@ -81,6 +81,22 @@ the upload is done. This is not a relaxed gate - every retrieve job still has to
 pass, and nothing is published until every asset is attached. Only if the retry
 fails too is a draft left behind to delete.
 
+## Confirming Transform started
+
+The release ends with a repository dispatch to `data-transformed`. GitHub can
+accept a dispatch and never start the run - on 2 December 2026, during an
+Actions incident, that left a published release with no Transform and every
+run green. `Confirm Transform Started` runs after Create Release and waits up
+to 15 minutes for a Transform run created since the dispatch. Without one it
+fails, so the run goes red while the release stays published.
+
+It deliberately doesn't dispatch again: a run GitHub is only slow to list would
+then start beside the one about to appear, and Transform has no concurrency
+group to stop two at once. `rerun-failed-retrieve.yml` doesn't re-run it
+either, since checking again starts nothing. When it fails, start Transform
+Data by hand; it picks up the latest release. `PAT` needs Actions read access
+on `data-transformed` for it to list the runs.
+
 ## Adding a new source
 
 Add a step to the appropriate job group in `retrieve.yml`:
