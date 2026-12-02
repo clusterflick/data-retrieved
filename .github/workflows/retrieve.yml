@@ -3266,6 +3266,8 @@ jobs:
     permissions:
       contents: write
       actions: read
+    outputs:
+      dispatched_at: ${{ steps.dispatched.outputs.at }}
     needs:
       [
         retrieve_eventbrite,
@@ -3375,9 +3377,82 @@ jobs:
         run: |
           echo "🔖 New release - ${{ steps.release.outputs.html_url || format('{0}/{1}/releases/tag/{2}', github.server_url, github.repository, env.TAG) }}" >> $GITHUB_STEP_SUMMARY
 
+      - name: Note Dispatch Time
+        id: dispatched
+        run: echo "at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
       - name: Repository Dispatch
         uses: peter-evans/repository-dispatch@v4
         with:
           token: ${{ secrets.PAT }}
           repository: clusterflick/data-transformed
           event-type: release_event
+
+  # ------------------------------------------------------------------------------
+  # Confirm the dispatch started Transform
+  # ------------------------------------------------------------------------------
+  # GitHub can accept a repository dispatch - a 204, so the step above passes -
+  # and never start the run. On 2 December 2026, during an Actions incident,
+  # that left a published release with no Transform and every run green. This
+  # waits for a Transform run created since the dispatch and fails without one,
+  # so the run goes red and the release stays: the release is good, only its
+  # hand-off didn't happen.
+  #
+  # It doesn't dispatch again. A run GitHub is only slow to list would then
+  # start beside the one it's about to show, and Transform has no concurrency
+  # group to stop two at once. Start Transform by hand instead - it picks up
+  # the latest release. Nor does rerun-failed-retrieve.yml re-run it: checking
+  # again wouldn't start anything.
+  #
+  # Any run counts, however it was started: one started by hand has picked up
+  # this release too.
+  confirm_transform_started:
+    name: Confirm Transform Started
+    runs-on: ubuntu-latest
+    needs: create_release
+    permissions: {}
+    timeout-minutes: 20
+    steps:
+      - name: Wait for Transform to start
+        env:
+          # Reads data-transformed's runs, so the token needs Actions read
+          # access there: GITHUB_TOKEN only reaches this repository.
+          GH_TOKEN: ${{ secrets.PAT }}
+          DISPATCHED_AT: ${{ needs.create_release.outputs.dispatched_at }}
+          WAIT_SECONDS: 900
+        run: |
+          # A minute's slack for the two clocks.
+          since=$(date -u -d "$DISPATCHED_AT - 60 seconds" +%Y-%m-%dT%H:%M:%SZ)
+          deadline=$(( $(date +%s) + WAIT_SECONDS ))
+          error=""
+          while :; do
+            # Unfiltered: the run list has served stale results to
+            # status-filtered queries, never to plain ones.
+            if runs=$(gh api \
+              "repos/clusterflick/data-transformed/actions/workflows/transform.yml/runs?per_page=10" \
+              --jq '.workflow_runs[] | [.created_at, .html_url] | @tsv' 2>&1); then
+              error=""
+              started=$(awk -F '\t' -v since="$since" '$1 >= since { print $2; exit }' <<< "$runs")
+              if [ -n "$started" ]; then
+                echo "Transform started: $started"
+                echo "▶️ Transform started - $started" >> "$GITHUB_STEP_SUMMARY"
+                exit 0
+              fi
+            else
+              error="$runs"
+              echo "::warning::Couldn't list Transform's runs: $error"
+            fi
+            if [ "$(date +%s)" -ge "$deadline" ]; then
+              break
+            fi
+            sleep 30
+          done
+
+          workflow="${GITHUB_SERVER_URL}/clusterflick/data-transformed/actions/workflows/transform.yml"
+          if [ -n "$error" ]; then
+            echo "::error::Couldn't confirm Transform started: listing its runs failed ($error)"
+            echo "⚠️ Couldn't confirm Transform started: listing its runs failed - check $workflow" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::error::No Transform run created since the dispatch at $DISPATCHED_AT, after $(( WAIT_SECONDS / 60 )) minutes. GitHub accepted the dispatch and didn't start a run: start Transform Data by hand, which picks up the latest release."
+            echo "⚠️ Transform didn't start within $(( WAIT_SECONDS / 60 )) minutes of the dispatch - start it by hand: $workflow" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit 1
