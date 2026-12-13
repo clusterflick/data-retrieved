@@ -1457,6 +1457,24 @@ jobs:
       - name: newriverstudios.com
         run: npm run retrieve -- newriverstudios.com
 
+      - name: arts.ac.uk-chelsea-college-of-arts
+        run: npm run retrieve -- arts.ac.uk-chelsea-college-of-arts
+
+      - name: raleighchapel.org
+        run: npm run retrieve -- raleighchapel.org
+
+      - name: 180studios.com
+        run: npm run retrieve -- 180studios.com
+
+      - name: calderbookshop.com
+        run: npm run retrieve -- calderbookshop.com
+
+      - name: workersplaytime.net
+        run: npm run retrieve -- workersplaytime.net
+
+      - name: margerystreetcommunityhall.com
+        run: npm run retrieve -- margerystreetcommunityhall.com
+
       - name: Upload Artifacts
         uses: ./.github/actions/upload-retrieved-data
         with:
@@ -2779,6 +2797,14 @@ jobs:
           max_attempts: 3
           command: npm run retrieve -- mosaicrooms.org
 
+      - name: bowarts.org-lakeside-centre
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 20
+          retry_wait_seconds: 120
+          max_attempts: 3
+          command: npm run retrieve -- bowarts.org-lakeside-centre
+
       - name: Upload Artifacts
         uses: ./.github/actions/upload-retrieved-data
         with:
@@ -2855,6 +2881,14 @@ jobs:
           timeout_minutes: 20
           max_attempts: 3
           command: npm run retrieve -- museumofyouthculture.com
+
+      - name: iiclondra.esteri.it
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 20
+          retry_wait_seconds: 120
+          max_attempts: 3
+          command: npm run retrieve -- iiclondra.esteri.it
 
       - name: Upload Artifacts
         uses: ./.github/actions/upload-retrieved-data
@@ -3092,6 +3126,14 @@ jobs:
           max_attempts: 3
           command: npm run retrieve -- lbhf.gov.uk-lyric-square
 
+      - name: somersethouse.org.uk
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 20
+          retry_wait_seconds: 120
+          max_attempts: 3
+          command: npm run retrieve -- somersethouse.org.uk
+
       - name: Upload Artifacts
         uses: ./.github/actions/upload-retrieved-data
         with:
@@ -3248,6 +3290,14 @@ jobs:
           retry_wait_seconds: 120
           max_attempts: 3
           command: npm run retrieve -- theo2.co.uk
+
+      - name: hlsi.org.uk
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 20
+          retry_wait_seconds: 120
+          max_attempts: 3
+          command: npm run retrieve -- hlsi.org.uk
 
       - name: Upload Artifacts
         uses: ./.github/actions/upload-retrieved-data
