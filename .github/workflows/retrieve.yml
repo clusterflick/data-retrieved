@@ -740,9 +740,6 @@ jobs:
       - name: exchangenw1.com
         run: npm run retrieve -- exchangenw1.com
 
-      - name: woolwich.works
-        run: npm run retrieve -- woolwich.works
-
       - name: houseofannetta.org
         run: npm run retrieve -- houseofannetta.org
 
@@ -1474,6 +1471,18 @@ jobs:
 
       - name: margerystreetcommunityhall.com
         run: npm run retrieve -- margerystreetcommunityhall.com
+
+      - name: camden.gov.uk-highgate-library
+        run: npm run retrieve -- camden.gov.uk-highgate-library
+
+      - name: marestreetmarket.com-kings-cross
+        run: npm run retrieve -- marestreetmarket.com-kings-cross
+
+      - name: thekef.org.uk
+        run: npm run retrieve -- thekef.org.uk
+
+      - name: hopscotchtap.com
+        run: npm run retrieve -- hopscotchtap.com
 
       - name: Upload Artifacts
         uses: ./.github/actions/upload-retrieved-data
@@ -3141,6 +3150,14 @@ jobs:
           retry_wait_seconds: 120
           max_attempts: 3
           command: npm run retrieve -- somersethouse.org.uk
+
+      - name: woolwich.works
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 20
+          retry_wait_seconds: 120
+          max_attempts: 3
+          command: npm run retrieve -- woolwich.works
 
       - name: Upload Artifacts
         uses: ./.github/actions/upload-retrieved-data
