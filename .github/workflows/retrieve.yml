@@ -37,6 +37,7 @@ jobs:
         with:
           name: retrieve_eventbrite-playwright-failures
           path: ./playwright-failures
+          retention-days: 7
 
   # ------------------------------------------------------------------------------
   # Retrieve TicketSource
@@ -68,6 +69,7 @@ jobs:
         with:
           name: retrieve_ticketsource-playwright-failures
           path: ./playwright-failures
+          retention-days: 7
 
   # ------------------------------------------------------------------------------
   # Retrieve Sources (Part 1)
@@ -342,6 +344,7 @@ jobs:
         with:
           name: retrieve_sources_1-playwright-failures
           path: ./playwright-failures
+          retention-days: 7
 
   # ------------------------------------------------------------------------------
   # Retrieve Sources (Part 2)
@@ -383,6 +386,7 @@ jobs:
         with:
           name: retrieve_sources_2-playwright-failures
           path: ./playwright-failures
+          retention-days: 7
 
   # ------------------------------------------------------------------------------
   # Retrieve Source-Only Venues
@@ -1535,6 +1539,7 @@ jobs:
         with:
           name: retrieve_bfi-playwright-failures
           path: ./playwright-failures
+          retention-days: 7
 
   # ------------------------------------------------------------------------------
   # Retrieve Cineworld
@@ -2384,6 +2389,7 @@ jobs:
         with:
           name: retrieve_odeon-playwright-failures
           path: ./playwright-failures
+          retention-days: 7
 
   # ------------------------------------------------------------------------------
   # Retrieve Picturehouses (Part 1)
@@ -2602,6 +2608,7 @@ jobs:
         with:
           name: retrieve_closeupfilmcentre-playwright-failures
           path: ./playwright-failures
+          retention-days: 7
 
   # ------------------------------------------------------------------------------
   # Retrieve Savoy Systems

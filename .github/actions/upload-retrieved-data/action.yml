@@ -11,6 +11,11 @@ description: >
   Later attempts pass `overwrite: true` so an artifact the failed attempt got
   as far as creating is replaced rather than colliding with this one.
 
+  Kept for 7 days, shorter than the repository's run retention: Create Release
+  publishes everything in them, and a re-run of failed jobs reuses them only
+  within the same run. Without `retention-days` they would follow the run
+  retention, and each run's artifacts are about 1.2GB.
+
 inputs:
   name:
     description: Artifact name
@@ -25,6 +30,7 @@ runs:
       with:
         name: ${{ inputs.name }}
         path: retrieved-data/
+        retention-days: 7
 
     - if: steps.attempt_1.outcome == 'failure'
       shell: bash
@@ -39,6 +45,7 @@ runs:
       with:
         name: ${{ inputs.name }}
         path: retrieved-data/
+        retention-days: 7
         overwrite: true
 
     - if: steps.attempt_2.outcome == 'failure'
@@ -52,4 +59,5 @@ runs:
       with:
         name: ${{ inputs.name }}
         path: retrieved-data/
+        retention-days: 7
         overwrite: true
