@@ -1490,6 +1490,12 @@ jobs:
       - name: westbournegrovechurch.org
         run: npm run retrieve -- westbournegrovechurch.org
 
+      - name: wilderlightcinema.com
+        run: npm run retrieve -- wilderlightcinema.com
+
+      - name: eventbrite.co.uk-yearnersnotfriends
+        run: npm run retrieve -- eventbrite.co.uk-yearnersnotfriends
+
       - name: Upload Artifacts
         uses: ./.github/actions/upload-retrieved-data
         with:
