@@ -1490,8 +1490,8 @@ jobs:
       - name: westbournegrovechurch.org
         run: npm run retrieve -- westbournegrovechurch.org
 
-      - name: wilderlightcinema.com
-        run: npm run retrieve -- wilderlightcinema.com
+      - name: theoldtimberstore.co.uk
+        run: npm run retrieve -- theoldtimberstore.co.uk
 
       - name: eventbrite.co.uk-yearnersnotfriends
         run: npm run retrieve -- eventbrite.co.uk-yearnersnotfriends
