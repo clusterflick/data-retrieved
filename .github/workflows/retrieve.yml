@@ -1484,6 +1484,12 @@ jobs:
       - name: hopscotchtap.com
         run: npm run retrieve -- hopscotchtap.com
 
+      - name: boxpark.co.uk-croydon
+        run: npm run retrieve -- boxpark.co.uk-croydon
+
+      - name: westbournegrovechurch.org
+        run: npm run retrieve -- westbournegrovechurch.org
+
       - name: Upload Artifacts
         uses: ./.github/actions/upload-retrieved-data
         with:
