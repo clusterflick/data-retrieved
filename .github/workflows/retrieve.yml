@@ -1151,9 +1151,6 @@ jobs:
       - name: allgoodbookshop.co.uk
         run: npm run retrieve -- allgoodbookshop.co.uk
 
-      - name: hausulondon.co.uk
-        run: npm run retrieve -- hausulondon.co.uk
-
       - name: theleytonengineer.co.uk
         run: npm run retrieve -- theleytonengineer.co.uk
 
@@ -2825,6 +2822,14 @@ jobs:
           retry_wait_seconds: 120
           max_attempts: 3
           command: npm run retrieve -- bowarts.org-lakeside-centre
+
+      - name: hausulondon.co.uk
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 20
+          retry_wait_seconds: 120
+          max_attempts: 3
+          command: npm run retrieve -- hausulondon.co.uk
 
       - name: Upload Artifacts
         uses: ./.github/actions/upload-retrieved-data
