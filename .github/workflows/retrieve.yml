@@ -1496,8 +1496,8 @@ jobs:
       - name: pushkinhouse.org
         run: npm run retrieve -- pushkinhouse.org
 
-      - name: instagram.com-theblackkitchenldn
-        run: npm run retrieve -- instagram.com-theblackkitchenldn
+      - name: theblackkitchen.co.uk
+        run: npm run retrieve -- theblackkitchen.co.uk
 
       - name: stmaryatfinchley.org.uk
         run: npm run retrieve -- stmaryatfinchley.org.uk
