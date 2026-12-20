@@ -1493,6 +1493,9 @@ jobs:
       - name: timeand-space.co
         run: npm run retrieve -- timeand-space.co
 
+      - name: pushkinhouse.org
+        run: npm run retrieve -- pushkinhouse.org
+
       - name: Upload Artifacts
         uses: ./.github/actions/upload-retrieved-data
         with:
