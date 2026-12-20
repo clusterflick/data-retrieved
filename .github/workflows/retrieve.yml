@@ -1499,6 +1499,9 @@ jobs:
       - name: instagram.com-theblackkitchenldn
         run: npm run retrieve -- instagram.com-theblackkitchenldn
 
+      - name: stmaryatfinchley.org.uk
+        run: npm run retrieve -- stmaryatfinchley.org.uk
+
       - name: Upload Artifacts
         uses: ./.github/actions/upload-retrieved-data
         with:
