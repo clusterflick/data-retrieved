@@ -2947,14 +2947,6 @@ jobs:
           max_attempts: 3
           command: npm run retrieve -- barbican.org.uk
 
-      - name: peckhamplex.london
-        uses: nick-fields/retry@v4
-        with:
-          timeout_minutes: 20
-          retry_wait_seconds: 120
-          max_attempts: 3
-          command: npm run retrieve -- peckhamplex.london
-
       - name: omniplex.co.uk-sutton
         uses: nick-fields/retry@v4
         with:
@@ -3051,14 +3043,6 @@ jobs:
           retry_wait_seconds: 120
           max_attempts: 3
           command: npm run retrieve -- forestcinema.co.uk
-
-      - name: arthousecrouchend.co.uk
-        uses: nick-fields/retry@v4
-        with:
-          timeout_minutes: 20
-          retry_wait_seconds: 120
-          max_attempts: 3
-          command: npm run retrieve -- arthousecrouchend.co.uk
 
       - name: fulhampier.com
         uses: nick-fields/retry@v4
@@ -3275,6 +3259,22 @@ jobs:
           retry_wait_seconds: 120
           max_attempts: 3
           command: npm run retrieve -- canarywharf.com-summer-screens
+
+      - name: arthousecrouchend.co.uk
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 20
+          retry_wait_seconds: 120
+          max_attempts: 3
+          command: npm run retrieve -- arthousecrouchend.co.uk
+
+      - name: peckhamplex.london
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 20
+          retry_wait_seconds: 120
+          max_attempts: 3
+          command: npm run retrieve -- peckhamplex.london
 
       - name: Upload Artifacts
         uses: ./.github/actions/upload-retrieved-data
