@@ -1502,6 +1502,24 @@ jobs:
       - name: stmaryatfinchley.org.uk
         run: npm run retrieve -- stmaryatfinchley.org.uk
 
+      - name: padelsocial.club-paddington
+        run: npm run retrieve -- padelsocial.club-paddington
+
+      - name: padelsocial.club-earls-court
+        run: npm run retrieve -- padelsocial.club-earls-court
+
+      - name: padelsocial.club-the-o2
+        run: npm run retrieve -- padelsocial.club-the-o2
+
+      - name: ridleyroadmarketbar.com
+        run: npm run retrieve -- ridleyroadmarketbar.com
+
+      - name: blinkink.co.uk
+        run: npm run retrieve -- blinkink.co.uk
+
+      - name: kingsarmswandsworth.co.uk
+        run: npm run retrieve -- kingsarmswandsworth.co.uk
+
       - name: Upload Artifacts
         uses: ./.github/actions/upload-retrieved-data
         with:
