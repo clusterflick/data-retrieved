@@ -1526,6 +1526,15 @@ jobs:
       - name: barkingriverside.london-visitor-centre
         run: npm run retrieve -- barkingriverside.london-visitor-centre
 
+      - name: slateworks.co.uk
+        run: npm run retrieve -- slateworks.co.uk
+
+      - name: studiovoltaire.org
+        run: npm run retrieve -- studiovoltaire.org
+
+      - name: thebellpub.co.uk
+        run: npm run retrieve -- thebellpub.co.uk
+
       - name: Upload Artifacts
         uses: ./.github/actions/upload-retrieved-data
         with:
