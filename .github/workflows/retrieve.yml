@@ -1520,6 +1520,12 @@ jobs:
       - name: kingsarmswandsworth.co.uk
         run: npm run retrieve -- kingsarmswandsworth.co.uk
 
+      - name: effrasocial.co.uk
+        run: npm run retrieve -- effrasocial.co.uk
+
+      - name: barkingriverside.london-visitor-centre
+        run: npm run retrieve -- barkingriverside.london-visitor-centre
+
       - name: Upload Artifacts
         uses: ./.github/actions/upload-retrieved-data
         with:
