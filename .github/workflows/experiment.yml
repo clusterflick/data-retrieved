@@ -51,6 +51,11 @@ jobs:
         with:
           playwright: true
 
+      # PROBE ONLY - not for merging. The setup action installs scripts from
+      # main whatever package.json names, so the probe branch goes on top.
+      - name: Install the Hornsey Library probe
+        run: npm install --no-save --no-audit --no-fund github:clusterflick/scripts#claude/hornsey-library-probe
+
       - name: Check venue id
         # The id becomes part of a file path and an artifact name, so refuse
         # anything that isn't shaped like one.
