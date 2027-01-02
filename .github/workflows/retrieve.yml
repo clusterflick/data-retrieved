@@ -638,9 +638,6 @@ jobs:
       - name: mothclub.co.uk
         run: npm run retrieve -- mothclub.co.uk
 
-      - name: qmul.ac.uk-bloc
-        run: npm run retrieve -- qmul.ac.uk-bloc
-
       - name: islington.gov.uk-black-cultural-centre
         run: npm run retrieve -- islington.gov.uk-black-cultural-centre
 
@@ -3034,6 +3031,14 @@ jobs:
           retry_wait_seconds: 120
           max_attempts: 3
           command: npm run retrieve -- stjohnsleytonstone.church
+
+      - name: qmul.ac.uk-bloc
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 20
+          retry_wait_seconds: 120
+          max_attempts: 3
+          command: npm run retrieve -- qmul.ac.uk-bloc
 
       - name: Upload Artifacts
         uses: ./.github/actions/upload-retrieved-data
