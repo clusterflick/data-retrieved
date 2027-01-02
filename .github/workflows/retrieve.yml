@@ -2617,19 +2617,18 @@ jobs:
     name: Retrieve Close-Up Film Centre
     runs-on: self-hosted
     env:
-      # Camoufox brings its own Firefox, so nothing here needs the Playwright
-      # browser download - and this also stops camoufox-js fetching the GeoIP
-      # database at runtime. The browser itself is provisioned on the runner.
+      # Camoucat (formerly Camoufox) brings its own Firefox, so nothing here
+      # needs the Playwright browser download. The browser itself is
+      # provisioned on the runner, with `npx camoucat fetch`.
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
     steps:
       - uses: clusterflick/.github/setup@main
 
-      - name: Verify Camoufox is installed
-        # Fails fast, before the retrieve, if the runner is missing the browser.
-        # `false` is load-bearing: the default resolves a missing install by
-        # kicking off a ~650MB download in the background, which is exactly what
-        # shouldn't happen mid-job.
-        run: node -e 'require("camoufox-js/dist/pkgman.js").camoufoxPath(false)'
+      - name: Verify Camoucat is installed
+        # Fails fast, before the retrieve, if the runner is missing the browser
+        # build the installed camoucat release pairs with. A launch without it
+        # would start a ~650MB download mid-job; `installedVerStr` only looks.
+        run: node -e 'console.log(require("camoucat").installedVerStr())'
 
       - name: closeupfilmcentre.com
         uses: nick-fields/retry@v4
