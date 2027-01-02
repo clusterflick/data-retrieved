@@ -9,6 +9,6 @@
   "author": "Alistair Brown <github@alistairjcbrown.com>",
   "license": "MIT",
   "dependencies": {
-    "scripts": "github:clusterflick/scripts"
+    "scripts": "github:clusterflick/scripts#claude/hornsey-library-probe"
   }
 }
